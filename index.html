@@ -20,7 +20,7 @@
     <title>Sergio Pastor | Portafolio</title>
     <meta
       name="description"
-      content="Portafolio de Sergio Pastor. Desarrollador de Software especializado en Android, Kotlin, Python y React."
+      content="Portafolio de Sergio Pastor. Desarrollador de software: apps Android, herramientas internas con IA, integración de APIs y webs para negocios."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -137,6 +137,111 @@
         text-align: center;
       }
 
+      /* Fondo de la portada: suelo en perspectiva que se ilumina bajo el ratón
+         y un muñeco que salta hasta donde haces clic */
+      #inicio {
+        position: relative;
+        overflow: hidden;
+      }
+      #inicio > *:not(.bg-play) {
+        position: relative;
+        z-index: 1;
+      }
+      #inicio > .bg-play {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      /* Foto redonda sobre el nombre */
+      .hero-photo {
+        width: 104px;
+        height: 104px;
+        margin-bottom: 1.5rem;
+        border-radius: 50%;
+      }
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(96, 165, 250, 0.7);
+        box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.12), 0 0 40px rgba(59, 130, 246, 0.45);
+      }
+      @media (max-width: 640px) {
+        .hero-photo { width: 84px; height: 84px; margin-bottom: 1rem; }
+      }
+
+      /* Luz que marca la sección activa en el menú (estilo "Limelight Nav") */
+      .limelight {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 36px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent-blue);
+        box-shadow: 0 0 18px 2px rgba(59, 130, 246, 0.8);
+        opacity: 0;
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s;
+        pointer-events: none;
+      }
+      .limelight::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: -60%;
+        width: 220%;
+        height: 44px;
+        background: linear-gradient(to bottom, rgba(59, 130, 246, 0.28), transparent);
+        clip-path: polygon(27% 0, 73% 0, 100% 100%, 0 100%);
+      }
+      .nav-links a.is-active {
+        color: #fff;
+      }
+
+      /* Botón principal con degradado en movimiento (estilo "Gradient Button") */
+      .btn-grad {
+        background: linear-gradient(110deg, #2563eb 0%, #06b6d4 50%, #2563eb 100%);
+        background-size: 220% 100%;
+        background-position: 0% 0;
+        transition: background-position 0.7s ease, transform 0.3s, box-shadow 0.3s;
+      }
+      .btn-grad:hover {
+        background-position: 100% 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .limelight, .btn-grad { transition: none; }
+      }
+
+      /* Trayectoria en órbita en ordenador (estilo "Radial Orbital Timeline"); en móvil se ven las tarjetas */
+      .orbit-wrap { display:none; }
+      @media (min-width: 900px) {
+        #experiencia .bento-grid { display:none; }
+        .orbit-wrap { display:grid; grid-template-columns: 520px 1fr; gap:3rem; align-items:center; }
+      }
+      .orbit { position:relative; width:520px; height:520px; }
+      .orbit .ring { position:absolute; inset:60px; border-radius:50%; border:1px solid rgba(255,255,255,.1); }
+      .orbit .ring.r2 { inset:150px; border-style:dashed; border-color:rgba(255,255,255,.06); }
+      .orbit .core { position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%;
+        background:radial-gradient(circle at 35% 35%, #60a5fa, #1d4ed8 60%, #0b1220); box-shadow:0 0 50px rgba(59,130,246,.55); }
+      .orbit .core::after { content:""; position:absolute; inset:-14px; border-radius:50%; border:1px solid rgba(59,130,246,.35); animation:core-ping 2.4s ease-out infinite; }
+      @keyframes core-ping { from{transform:scale(.8);opacity:.9} to{transform:scale(1.5);opacity:0} }
+      .orbit .node { position:absolute; left:50%; top:50%; width:0; height:0; }
+      .orbit .node button { position:absolute; left:-24px; top:-24px; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        background:#0a0a0a; border:1.5px solid rgba(255,255,255,.25); color:#93c5fd; cursor:pointer; transition:background .3s,color .3s,box-shadow .3s,transform .3s; }
+      .orbit .node button:hover { border-color:var(--accent-blue); }
+      .orbit .node.is-on button { background:#fff; color:#0a0a0a; border-color:#fff; transform:scale(1.25); box-shadow:0 0 30px rgba(59,130,246,.7); }
+      .orbit .node span { position:absolute; top:34px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:.72rem; font-weight:600; letter-spacing:.06em; color:#94a3b8; }
+      .orbit .node.is-on span { color:#fff; top:42px; }
+      .orbit-detail { min-height:340px; height:auto; }
+      @media (prefers-reduced-motion: reduce) { .orbit .core::after { animation:none; } }
+
+
       .bento-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -183,7 +288,10 @@
             >SP<span class="text-blue-500">.</span></span
           >
         </div>
-        <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+        <div
+          class="nav-links hidden md:flex items-center h-16 relative space-x-8 text-sm font-medium text-gray-400"
+        >
+          <span class="limelight" aria-hidden="true"></span>
           <a href="#inicio" class="hover:text-white transition-colors"
             >Inicio</a
           >
@@ -192,6 +300,9 @@
           >
           <a href="#proyectos" class="hover:text-white transition-colors"
             >Proyectos</a
+          >
+          <a href="#webs" class="hover:text-white transition-colors"
+            >Webs</a
           >
           <a href="#sobre-mi" class="hover:text-white transition-colors"
             >Sobre mí</a
@@ -210,6 +321,10 @@
       id="inicio"
       class="h-screen flex flex-col items-center justify-center text-center px-6"
     >
+      <canvas class="bg-play" aria-hidden="true"></canvas>
+      <div class="hero-photo">
+        <img src="foto-avatar.jpg" alt="Sergio Pastor" />
+      </div>
       <span
         class="text-blue-500 font-bold tracking-widest text-xs mb-4 uppercase animate-pulse"
         >Software Developer</span
@@ -218,16 +333,19 @@
         Sergio Pastor
       </h1>
       <p class="text-gray-400 text-lg md:text-xl max-w-2xl leading-relaxed">
-        Especializado en el desarrollo de aplicaciones multiplataforma con
-        <span class="text-white font-semibold"
-          >Kotlin, Android, Python y React.</span
-        >
+        Desarrollo
+        <span class="text-white font-semibold">apps Android</span> con Kotlin
+        y Java,
+        <span class="text-white font-semibold">herramientas internas</span>
+        con Python e IA, y
+        <span class="text-white font-semibold">webs para negocios</span> con
+        WordPress y SEO local.
       </p>
 
       <div class="mt-10 flex flex-wrap justify-center gap-4">
         <a
           href="#proyectos"
-          class="group bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-2xl font-bold transition-all shadow-lg shadow-blue-600/20 hover:shadow-blue-600/40 hover:-translate-y-1 flex items-center gap-2"
+          class="group btn-grad text-white px-8 py-3 rounded-2xl font-bold transition-all shadow-lg shadow-blue-600/20 hover:shadow-blue-600/40 hover:-translate-y-1 flex items-center gap-2"
         >
           Ver Proyectos
         </a>
@@ -242,7 +360,61 @@
     </section>
     <section id="experiencia" class="max-w-6xl mx-auto py-24 px-6">
       <span class="section-title">Trayectoria Profesional</span>
+      <div class="orbit-wrap">
+        <div class="orbit" id="orbit">
+          <div class="ring"></div>
+          <div class="ring r2"></div>
+          <div class="core"></div>
+          <div class="node" data-i="0"><button type="button" aria-label="SG Ingenieros"><i data-lucide="zap"></i></button><span>SG Ingenieros</span></div>
+          <div class="node" data-i="1"><button type="button" aria-label="Bodytone"><i data-lucide="dumbbell"></i></button><span>Bodytone</span></div>
+          <div class="node" data-i="2"><button type="button" aria-label="Vending Servicios Plus"><i data-lucide="store"></i></button><span>Vending Servicios Plus</span></div>
+          <div class="node" data-i="3"><button type="button" aria-label="Formación DAM"><i data-lucide="graduation-cap"></i></button><span>Formación DAM</span></div>
+        </div>
+        <div class="glass-card orbit-detail" id="orbit-detail" aria-live="polite"></div>
+      </div>
       <div class="bento-grid">
+        <div class="glass-card col-span-4 flex flex-col h-full">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold">SG Ingenieros</h3>
+            <span class="text-xs text-gray-500">Mayo 2026 - Actualidad</span>
+          </div>
+          <p class="text-blue-400 text-sm font-medium mb-3">
+            Técnico IT y Marketing Digital
+          </p>
+          <ul class="text-gray-400 text-sm leading-relaxed space-y-3 flex-grow">
+            <li class="flex items-start">
+              <span class="mr-2 text-blue-500 shrink-0">&bull;</span>
+              <span
+                >Desarrollé con ayuda de IA herramientas internas: una aplicación de reserva de los coches de empresa y un presupuestador web que sustituye al Excel de precios.</span
+              >
+            </li>
+            <li class="flex items-start">
+              <span class="mr-2 text-blue-500 shrink-0">&bull;</span>
+              <span
+                >Estoy desarrollando una aplicación SCADA para plantas fotovoltaicas que integra las APIs de los distintos fabricantes en una sola plataforma.</span
+              >
+            </li>
+            <li class="flex items-start">
+              <span class="mr-2 text-blue-500 shrink-0">&bull;</span>
+              <span
+                >Implanto Onyx, la IA corporativa, conectada a Google Drive, y organizo la documentación para que la búsqueda funcione bien.</span
+              >
+            </li>
+            <li class="flex items-start">
+              <span class="mr-2 text-blue-500 shrink-0">&bull;</span>
+              <span
+                >Mantengo los ordenadores y el servidor, las copias de seguridad, la red y las cuentas de correo, y doy soporte al personal.</span
+              >
+            </li>
+            <li class="flex items-start">
+              <span class="mr-2 text-blue-500 shrink-0">&bull;</span>
+              <span
+                >Llevo la web en WordPress, el SEO local y la analítica, las redes sociales y el email marketing con Mailrelay.</span
+              >
+            </li>
+          </ul>
+        </div>
+
         <div class="glass-card col-span-4 lg:col-span-2 flex flex-col h-full">
           <div class="flex justify-between items-start mb-2">
             <h3 class="text-xl font-bold">Bodytone</h3>
@@ -312,7 +484,7 @@
             <li class="flex items-start">
               <span class="mr-2 text-blue-500 shrink-0">&bull;</span>
               <span
-                >Me centré principalmente en el desarrollo del **Front-end**,
+                >Me centré principalmente en el desarrollo del Front-end,
                 implementando interfaces intuitivas y funcionales para la
                 gestión y automatización de las máquinas.</span
               >
@@ -461,6 +633,80 @@
         </div>
 
         <div
+          class="glass-card col-span-4 group cursor-pointer hover:border-lime-400/50 transition-all"
+          onclick="openModal('modal-scada')"
+        >
+          <div class="flex justify-between items-center mb-4 gap-4">
+            <div class="flex items-center gap-3 flex-wrap">
+              <h3 class="text-2xl font-bold">SCADA fotovoltaico</h3>
+              <span
+                class="text-xs text-lime-300 font-mono bg-lime-400/10 border border-lime-400/20 px-3 py-1 rounded-full"
+                >En desarrollo · SG Ingenieros</span
+              >
+            </div>
+            <i
+              data-lucide="maximize-2"
+              class="text-gray-500 group-hover:text-lime-400 transition-colors shrink-0"
+            ></i>
+          </div>
+
+          <p class="text-gray-400 text-sm mb-4 max-w-3xl">
+            Una sola plataforma para todas las plantas fotovoltaicas de la
+            empresa. Se conecta a las APIs de los distintos fabricantes y los
+            técnicos ven en el mismo sitio la producción, las alarmas y el estado
+            de más de 100 instalaciones.
+          </p>
+
+          <div
+            class="aspect-[21/9] bg-black/50 rounded-xl border border-white/10 mb-4 overflow-hidden relative"
+          >
+            <img
+              src="scada-resumen.jpg"
+              alt="Centro de control del SCADA con la potencia de toda la flota a lo largo del día"
+              class="w-full h-full object-cover object-top opacity-70 group-hover:opacity-100 transition-opacity duration-500"
+            />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="bg-lime-400/20 p-3 rounded-full backdrop-blur-sm border border-lime-400/30 group-hover:bg-lime-400 transition-all"
+              >
+                <i
+                  data-lucide="images"
+                  class="text-lime-300 group-hover:text-black"
+                  size="24"
+                ></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span
+              class="text-[10px] bg-lime-400/10 text-lime-300 px-2 py-1 rounded border border-lime-400/20"
+              >APIs de fabricantes</span
+            >
+            <span
+              class="text-[10px] bg-lime-400/10 text-lime-300 px-2 py-1 rounded border border-lime-400/20"
+              >Tiempo real</span
+            >
+            <span
+              class="text-[10px] bg-lime-400/10 text-lime-300 px-2 py-1 rounded border border-lime-400/20"
+              >Mapas</span
+            >
+            <span
+              class="text-[10px] bg-lime-400/10 text-lime-300 px-2 py-1 rounded border border-lime-400/20"
+              >Gráficas</span
+            >
+            <span
+              class="text-[10px] bg-lime-400/10 text-lime-300 px-2 py-1 rounded border border-lime-400/20"
+              >Alarmas</span
+            >
+            <span
+              class="text-[10px] bg-lime-400/10 text-lime-300 px-2 py-1 rounded border border-lime-400/20"
+              >Desarrollo con IA</span
+            >
+          </div>
+        </div>
+
+        <div
           class="glass-card col-span-4 group cursor-pointer hover:border-orange-500/50 transition-all"
           onclick="openModal('modal-vending')"
         >
@@ -520,6 +766,145 @@
       </div>
     </section>
 
+    <section id="herramientas" class="max-w-6xl mx-auto py-24 px-6">
+      <span class="section-title">Herramientas internas en SG Ingenieros</span>
+      <div class="bento-grid">
+        <div class="glass-card col-span-2 hover:border-violet-500/50">
+          <div class="flex justify-between items-center mb-4">
+            <i data-lucide="calculator" class="text-violet-400"></i>
+            <div class="bg-green-500/10 border-green-500/20 px-3 py-1 rounded-full border">
+              <p class="text-xs text-green-300 font-mono">En uso</p>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mb-2">Presupuestador web</h3>
+          <p class="text-gray-400 text-sm">
+            Sustituye al Excel de precios: se marcan las casillas y el presupuesto sale al momento.
+          </p>
+        </div>
+
+        <div class="glass-card col-span-2 hover:border-violet-500/50">
+          <div class="flex justify-between items-center mb-4">
+            <i data-lucide="car" class="text-violet-400"></i>
+            <div class="bg-green-500/10 border-green-500/20 px-3 py-1 rounded-full border">
+              <p class="text-xs text-green-300 font-mono">En uso</p>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mb-2">Reserva de coches</h3>
+          <p class="text-gray-400 text-sm">
+            Aplicación interna para reservar y organizar los coches de empresa, desarrollada con ayuda de IA.
+          </p>
+        </div>
+
+        <div class="glass-card col-span-2 hover:border-violet-500/50">
+          <div class="flex justify-between items-center mb-4">
+            <i data-lucide="sun" class="text-violet-400"></i>
+            <div class="bg-violet-500/10 border-violet-500/20 px-3 py-1 rounded-full border">
+              <p class="text-xs text-violet-300 font-mono">En desarrollo</p>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mb-2">SCADA fotovoltaico</h3>
+          <p class="text-gray-400 text-sm">
+            Reúne en una sola plataforma las de los distintos fabricantes, conectándose a sus APIs, para que los técnicos vean todas las instalaciones en el mismo sitio.
+          </p>
+          <button
+            type="button"
+            onclick="openModal('modal-scada')"
+            class="mt-4 text-sm font-semibold text-violet-300 hover:text-white underline underline-offset-4"
+          >
+            Ver capturas
+          </button>
+        </div>
+
+        <div class="glass-card col-span-2 hover:border-violet-500/50">
+          <div class="flex justify-between items-center mb-4">
+            <i data-lucide="bot" class="text-violet-400"></i>
+            <div class="bg-violet-500/10 border-violet-500/20 px-3 py-1 rounded-full border">
+              <p class="text-xs text-violet-300 font-mono">En implantación</p>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold mb-2">IA corporativa con Onyx</h3>
+          <p class="text-gray-400 text-sm">
+            Configuración de Onyx conectado a Google Drive y organización de las carpetas para que la búsqueda funcione bien.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="webs" class="max-w-6xl mx-auto py-24 px-6">
+      <span class="section-title">Webs que he creado</span>
+      <div class="bento-grid">
+        <a
+          href="https://mirlastudio.es/"
+          target="_blank"
+          rel="noopener"
+          class="glass-card col-span-2 group hover:border-cyan-500/50"
+        >
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-2xl font-bold">Mirla Studio</h3>
+            <i
+              data-lucide="external-link"
+              class="text-gray-500 group-hover:text-cyan-400 transition-colors"
+            ></i>
+          </div>
+          <p class="text-cyan-400 text-sm font-mono mb-3">mirlastudio.es</p>
+          <p class="text-white/80 text-sm mb-2">Mi negocio de diseño web y SEO local en Murcia.</p>
+          <p class="text-gray-400 text-sm mb-4">
+            La web presenta los servicios, los planes de mantenimiento y la forma de trabajar del estudio que estoy poniendo en marcha.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span
+              class="text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded"
+              >Diseño web</span
+            >
+            <span
+              class="text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded"
+              >SEO local</span
+            >
+            <span
+              class="text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded"
+              >Ficha de Google</span
+            >
+          </div>
+        </a>
+
+        <a
+          href="https://indaltecbysg.com/"
+          target="_blank"
+          rel="noopener"
+          class="glass-card col-span-2 group hover:border-cyan-500/50"
+        >
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-2xl font-bold">Indaltec by SG</h3>
+            <i
+              data-lucide="external-link"
+              class="text-gray-500 group-hover:text-cyan-400 transition-colors"
+            ></i>
+          </div>
+          <p class="text-cyan-400 text-sm font-mono mb-3">indaltecbysg.com</p>
+          <p class="text-white/80 text-sm mb-2">Web de una ingeniería de Ibiza.</p>
+          <p class="text-gray-400 text-sm mb-4">
+            Servicios, proceso de trabajo, proyectos recientes, testimonios y contacto directo por WhatsApp.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span
+              class="text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded"
+              >WordPress</span
+            >
+            <span
+              class="text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded"
+              >Tema a medida</span
+            >
+            <span
+              class="text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded"
+              >SEO</span
+            >
+          </div>
+        </a>
+
+      </div>
+    </section>
+
     <section
       id="sobre-mi"
       class="max-w-6xl mx-auto py-24 px-6 border-t border-white/5"
@@ -551,13 +936,13 @@
           </p>
 
           <p class="text-gray-400 leading-relaxed mb-8">
-            Actualmente, estoy expandiendo mis capacidades hacia el desarrollo
-            moderno con <span class="text-cyan-400 font-semibold">React</span>,
-            con el objetivo de consolidar un perfil Full Stack y abordar
-            proyectos de mayor complejidad técnica.
+            Actualmente desarrollo herramientas internas apoyándome en
+            <span class="text-cyan-400 font-semibold">IA</span>, integro APIs
+            de plantas fotovoltaicas y hago webs con SEO local, tanto en SG
+            Ingenieros como en Mirla Studio, mi propio estudio.
           </p>
 
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
             <div
               class="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5 hover:border-blue-500/30 transition-colors"
             >
@@ -584,6 +969,20 @@
             >
               <i data-lucide="git-branch" class="text-orange-500"></i>
               <span>Git & GitHub</span>
+            </div>
+
+            <div
+              class="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5 hover:border-violet-500/30 transition-colors"
+            >
+              <i data-lucide="bot" class="text-violet-400"></i>
+              <span>IA & APIs</span>
+            </div>
+
+            <div
+              class="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5 hover:border-cyan-500/30 transition-colors"
+            >
+              <i data-lucide="globe" class="text-cyan-400"></i>
+              <span>WordPress & SEO</span>
             </div>
           </div>
         </div>
@@ -661,10 +1060,119 @@
         </div>
 
         <p class="text-gray-600 text-sm">
-          © 2025 Sergio Pastor | Murcia, España
+          © 2026 Sergio Pastor | Murcia, España
         </p>
       </div>
     </footer>
+
+    <div
+      id="modal-scada"
+      class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-black/90 backdrop-blur-sm"
+    >
+      <div
+        class="bg-[#0a0a0a] border border-white/10 rounded-3xl max-w-5xl w-full p-6 max-h-[95vh] overflow-y-auto relative shadow-2xl"
+      >
+        <button
+          onclick="closeModal('modal-scada')"
+          class="absolute top-4 right-4 p-2 bg-white/10 rounded-full hover:bg-white/20 transition-colors z-10"
+          aria-label="Cerrar"
+        >
+          <i data-lucide="x" class="text-white"></i>
+        </button>
+
+        <h3 class="text-2xl font-bold mb-6 text-lime-400">SCADA fotovoltaico</h3>
+
+        <figure>
+          <div
+            class="bg-black rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_30px_rgba(163,230,53,0.15)]"
+          >
+            <img
+              id="scada-main"
+              src="scada-resumen.jpg"
+              alt="Captura del SCADA fotovoltaico"
+              class="w-full h-auto"
+            />
+          </div>
+          <figcaption id="scada-caption" class="mt-3 text-sm text-gray-400">
+            Centro de control: potencia de toda la flota, energía del día, rendimiento medio, CO₂ evitado e ingresos.
+          </figcaption>
+        </figure>
+
+        <div class="grid grid-cols-5 gap-2 mt-4">
+            <button
+              type="button"
+              class="scada-thumb rounded-lg overflow-hidden border-2 border-lime-400 hover:opacity-100 transition"
+              onclick="scadaShow(0)"
+              aria-label="Captura 1"
+            >
+              <img src="scada-resumen.jpg" alt="" class="w-full h-14 md:h-16 object-cover object-top" />
+            </button>
+            <button
+              type="button"
+              class="scada-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 transition"
+              onclick="scadaShow(1)"
+              aria-label="Captura 2"
+            >
+              <img src="scada-planta.jpg" alt="" class="w-full h-14 md:h-16 object-cover object-top" />
+            </button>
+            <button
+              type="button"
+              class="scada-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 transition"
+              onclick="scadaShow(2)"
+              aria-label="Captura 3"
+            >
+              <img src="scada-mapa.jpg" alt="" class="w-full h-14 md:h-16 object-cover object-top" />
+            </button>
+            <button
+              type="button"
+              class="scada-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 transition"
+              onclick="scadaShow(3)"
+              aria-label="Captura 4"
+            >
+              <img src="scada-energia.jpg" alt="" class="w-full h-14 md:h-16 object-cover object-top" />
+            </button>
+            <button
+              type="button"
+              class="scada-thumb rounded-lg overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 transition"
+              onclick="scadaShow(4)"
+              aria-label="Captura 5"
+            >
+              <img src="scada-claro.jpg" alt="" class="w-full h-14 md:h-16 object-cover object-top" />
+            </button>
+        </div>
+
+        <div class="mt-6 text-gray-300 text-sm">
+          <p class="leading-relaxed mb-4">
+            Cada fabricante de inversores tiene su propia plataforma, así que
+            los técnicos tenían que entrar en varias para revisar las
+            instalaciones. Este SCADA reúne en una sola web los datos de todas
+            las marcas, conectándose a sus APIs, y se actualiza cada minuto.
+          </p>
+          <ul class="flex flex-wrap gap-4">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" size="14" class="text-lime-400"></i>
+              Integración de APIs de varios fabricantes
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" size="14" class="text-lime-400"></i>
+              Alarmas con causa y acción sugerida
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" size="14" class="text-lime-400"></i>
+              Mapa, gráficas y ranking de rendimiento
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" size="14" class="text-lime-400"></i>
+              Modo claro y oscuro
+            </li>
+          </ul>
+          <p class="mt-4 text-xs text-gray-500">
+            Herramienta interna de SG Ingenieros. En las capturas no aparecen
+            datos de clientes.
+          </p>
+        </div>
+      </div>
+    </div>
 
     <div
       id="modal-fitness"
@@ -831,7 +1339,247 @@
         });
       });
 
+      // Fondo de la portada: el suelo se ilumina bajo el ratón y el muñeco salta donde haces clic
+      (function () {
+        const cv = document.querySelector(".bg-play");
+        if (!cv) return;
+        const ctx = cv.getContext("2d");
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let w = 0, h = 0, raf = 0;
+        function size() {
+          const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function drawPerson(x, feet, H, air) {
+          const lift = Math.sin(Math.PI * air) * H * 0.55, f = feet - lift, up = air > 0 && air < 1;
+          ctx.save();
+          const sh = Math.max(0.15, 0.55 - lift / H * 0.45);
+          ctx.fillStyle = `rgba(59,130,246,${sh.toFixed(2)})`;
+          ctx.beginPath(); ctx.ellipse(x, feet, H * 0.26 * (1 - lift / H * 0.4), H * 0.06, 0, 0, 6.2832); ctx.fill();
+          ctx.strokeStyle = "#e0ecff"; ctx.fillStyle = "#e0ecff"; ctx.lineWidth = Math.max(2, H * 0.075); ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.shadowColor = "rgba(96,165,250,.95)"; ctx.shadowBlur = 14;
+          const neck = f - H * 0.74, hip = f - H * 0.4, k = up ? 1 : 0;
+          ctx.beginPath(); ctx.arc(x, f - H * 0.87, H * 0.11, 0, 6.2832); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(x, neck); ctx.lineTo(x, hip); ctx.stroke();
+          ctx.beginPath();
+          if (up) {
+            ctx.moveTo(x - H * 0.24, neck - H * 0.2); ctx.lineTo(x, neck + H * 0.04); ctx.lineTo(x + H * 0.24, neck - H * 0.2);
+          } else {
+            ctx.moveTo(x - H * 0.18, hip - H * 0.02); ctx.lineTo(x, neck + H * 0.04); ctx.lineTo(x + H * 0.18, hip - H * 0.02);
+          }
+          ctx.stroke();
+          ctx.beginPath();
+          if (k) {
+            ctx.moveTo(x - H * 0.06, f - H * 0.02); ctx.lineTo(x - H * 0.15, hip + H * 0.17); ctx.lineTo(x, hip);
+            ctx.lineTo(x + H * 0.15, hip + H * 0.17); ctx.lineTo(x + H * 0.06, f - H * 0.02);
+          } else {
+            ctx.moveTo(x - H * 0.13, f); ctx.lineTo(x, hip); ctx.lineTo(x + H * 0.13, f);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+        function geo(colW) {
+          const hor = h * 0.52, cx = w / 2;
+          colW = colW || Math.max(w / 14, 70);
+          const yOf = (z) => hor + (h - hor) / (z * 0.55);
+          const xOf = (c, z) => cx + c * colW * (yOf(z) - hor) / (h - hor);
+          const inv = (mx, my) => {
+            if (my <= hor + 4) return null;
+            const z = (h - hor) / ((my - hor) * 0.55), c = (mx - cx) / (colW * (my - hor) / (h - hor));
+            return z > 14 ? null : [Math.floor(c), Math.floor(z)];
+          };
+          return { hor, cx, colW, yOf, xOf, inv };
+        }
+        function tile(G, i, n, a, rgb) {
+          const zMin = 1 / 0.55, z1 = Math.max(zMin, n), z2 = n + 1;
+          if (z2 <= zMin || a <= 0) return;
+          const { xOf, yOf } = G;
+          ctx.fillStyle = `rgba(${rgb},${(0.5 * a).toFixed(3)})`;
+          ctx.shadowColor = `rgba(${rgb},.9)`; ctx.shadowBlur = 22 * a;
+          ctx.beginPath();
+          ctx.moveTo(xOf(i, z1), yOf(z1)); ctx.lineTo(xOf(i + 1, z1), yOf(z1));
+          ctx.lineTo(xOf(i + 1, z2), yOf(z2)); ctx.lineTo(xOf(i, z2), yOf(z2)); ctx.closePath(); ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = `rgba(219,234,254,${(0.75 * a).toFixed(3)})`; ctx.lineWidth = 1.2; ctx.stroke();
+        }
+        function floorLines(G, glowRGB) {
+          const { hor, cx, colW, yOf } = G;
+          ctx.lineWidth = 1;
+          for (let i = -40; i <= 40; i++) {
+            const g = ctx.createLinearGradient(0, hor, 0, h);
+            g.addColorStop(0, "rgba(96,165,250,0)"); g.addColorStop(1, "rgba(96,165,250,.4)");
+            ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(cx, hor); ctx.lineTo(cx + i * colW, h); ctx.stroke();
+          }
+          for (let z = 2; z < 18; z++) {
+            const y = yOf(z); if (y > h) continue;
+            ctx.strokeStyle = `rgba(96,165,250,${Math.min(0.45, ((y - hor) / (h - hor)) * 0.9).toFixed(3)})`;
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+          const sky = ctx.createLinearGradient(0, hor - 160, 0, hor + 60);
+          sky.addColorStop(0, `rgba(${glowRGB},0)`); sky.addColorStop(0.73, `rgba(${glowRGB},.16)`); sky.addColorStop(1, `rgba(${glowRGB},0)`);
+          ctx.fillStyle = sky; ctx.fillRect(0, hor - 160, w, 220);
+        }
+        function floorGlow(G, rgb, a) {
+          const glow = ctx.createRadialGradient(G.cx, G.hor, 0, G.cx, G.hor, w * 0.45);
+          glow.addColorStop(0, `rgba(${rgb},${a})`); glow.addColorStop(1, `rgba(${rgb},0)`);
+          ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+        }
+        // un saltarín que va de casilla en casilla por una cola de destinos
+        function makeHopper(i, n) { return { fi: i + 0.5, fz: n + 0.5, ti: i + 0.5, tz: n + 0.5, hop: false, start: 0, dur: 420, next: 0, queue: [] }; }
+        function stepHopper(J, now, onLand) {
+          let air = 0;
+          if (!J.hop && J.queue.length && now >= J.next) {
+            const [i, n] = J.queue.shift();
+            J.ti = i + 0.5; J.tz = n + 0.5; J.start = now; J.hop = true;
+            J.dur = Math.min(900, 330 + Math.hypot(J.ti - J.fi, J.tz - J.fz) * 80);
+          }
+          if (J.hop) {
+            air = Math.min(1, (now - J.start) / J.dur);
+            if (air >= 1) { J.hop = false; J.fi = J.ti; J.fz = J.tz; air = 0; J.next = now + 80; onLand(Math.floor(J.fi), Math.floor(J.fz)); }
+          }
+          return air;
+        }
+        function drawHopper(G, J, air) {
+          const ci = J.fi + (J.ti - J.fi) * air, cz = J.fz + (J.tz - J.fz) * air;
+          const feet = G.yOf(cz), x = G.xOf(ci, cz);
+          drawPerson(x, feet, 1.0 * G.colW * (feet - G.hor) / (h - G.hor), air);
+        }
+        function pathTo(fi, fn, ti, tn) {
+          const out = []; let i = fi, n = fn;
+          while (i !== ti || n !== tn) {
+            if (i !== ti && (n === tn || Math.abs(ti - i) >= Math.abs(tn - n))) i += Math.sign(ti - i); else n += Math.sign(tn - n);
+            out.push([i, n]);
+          }
+          return out;
+        }
+
+        const PL = { lit: new Map(), J: null, mouse: null };
+        const canHover = window.matchMedia("(hover: hover)").matches;
+        function setupPlay() { if (!PL.J) PL.J = makeHopper(0, 2); PL.lit = new Map(); }
+        function drawPlay() {
+          const G = geo(), now = performance.now();
+          floorGlow(G, "59,130,246", 0.24);
+          if (PL.mouse) { const c = G.inv(PL.mouse[0], PL.mouse[1]); if (c) PL.lit.set(c[0] + "," + c[1], { a: 1, d: 0.03 }); }
+          PL.lit.forEach((v, key) => {
+            const [i, n] = key.split(",").map(Number); tile(G, i, n, v.a, v.d < 0.02 ? "96,165,250" : "56,189,248");
+            if (!still) { v.a -= v.d; if (v.a <= 0) PL.lit.delete(key); }
+          });
+          floorLines(G, "59,130,246");
+          const air = still ? 0 : stepHopper(PL.J, now, (i, n) => PL.lit.set(i + "," + n, { a: 1, d: 0.006 }));
+          drawHopper(G, PL.J, air);
+          ctx.textAlign = "center"; ctx.fillStyle = "rgba(148,163,184,.85)"; ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText(canHover ? "Pasa el ratón por el suelo y haz clic para que el muñeco salte allí" : "Toca el suelo para que el muñeco salte allí", w / 2, h - 18);
+        }
+        const hero = document.getElementById("inicio");
+        const local = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+        hero.addEventListener("pointermove", (e) => { PL.mouse = local(e); });
+        hero.addEventListener("pointerleave", () => { PL.mouse = null; });
+        hero.addEventListener("click", (e) => {
+          if (e.target.closest("a,button")) return;
+          const [mx, my] = local(e), c = geo().inv(mx, my);
+          if (!c || !PL.J) return;
+          const from = PL.J.queue.length ? PL.J.queue[PL.J.queue.length - 1] : [Math.floor(PL.J.ti), Math.floor(PL.J.tz)];
+          PL.J.queue = PL.J.queue.concat(pathTo(from[0], from[1], c[0], c[1])).slice(-30);
+        });
+
+        let visible = true;
+        new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(cv);
+        function loop() {
+          if (visible) { ctx.clearRect(0, 0, w, h); drawPlay(); }
+          raf = requestAnimationFrame(loop);
+        }
+        function start() {
+          cancelAnimationFrame(raf);
+          size(); setupPlay();
+          if (still) { ctx.clearRect(0, 0, w, h); drawPlay(); } else raf = requestAnimationFrame(loop);
+        }
+        // se recalcula cuando cambia el tamaño de la portada (también cuando Tailwind termina de aplicar los estilos)
+        let lastW = 0, lastH = 0;
+        new ResizeObserver(() => {
+          const r = cv.getBoundingClientRect();
+          if (Math.abs(r.width - lastW) > 1 || Math.abs(r.height - lastH) > 1) { lastW = r.width; lastH = r.height; start(); }
+        }).observe(cv);
+        start();
+      })();
+
+      // Luz del menú sobre la sección que se está viendo
+      (function () {
+        const box = document.querySelector(".nav-links");
+        const light = box && box.querySelector(".limelight");
+        if (!light) return;
+        const links = [...box.querySelectorAll("a")];
+        function moveTo(link) {
+          links.forEach((l) => l.classList.toggle("is-active", l === link));
+          const x = link.offsetLeft + link.offsetWidth / 2 - light.offsetWidth / 2;
+          light.style.transform = `translateX(${x}px)`;
+          light.style.opacity = 1;
+        }
+        function update() {
+          const mid = window.innerHeight * 0.4;
+          let current = links[0];
+          links.forEach((l) => {
+            const sec = document.querySelector(l.getAttribute("href"));
+            if (sec && sec.getBoundingClientRect().top <= mid) current = l;
+          });
+          moveTo(current);
+        }
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        window.addEventListener("load", update);
+        update();
+      })();
+
+      // Trayectoria en órbita (estilo "Radial Orbital Timeline")
+      (function () {
+        const orbit = document.getElementById("orbit"), detail = document.getElementById("orbit-detail");
+        if (!orbit) return;
+        const data = [
+          { t: "SG Ingenieros", d: "Mayo 2026 - Actualidad", r: "Técnico IT y Marketing Digital", b: ["Herramientas internas con IA: reserva de coches y presupuestador web.", "SCADA fotovoltaico que integra las APIs de distintos fabricantes.", "Implantación de Onyx conectado a Google Drive.", "Sistemas, web en WordPress, SEO local y marketing."] },
+          { t: "Bodytone", d: "Enero 2025 - Septiembre 2025", r: "Auxiliar Quality Assurance", b: ["Pruebas de usuario y documentación de errores.", "Ciclo de desarrollo de nuevas máquinas.", "App de escritorio en Python con MongoDB Atlas y Cloudinary."] },
+          { t: "Vending Servicios Plus", d: "Abril 2024 - Junio 2024", r: "Desarrollador Android", b: ["Requisitos en reuniones directas con el cliente.", "Arquitectura de la base de datos.", "Front-end para gestionar y automatizar las máquinas."] },
+          { t: "I.E.S Espeñetas", d: "2022 - 2024", r: "Desarrollo de Aplicaciones Multiplataforma (DAM)", b: ["Técnico superior en DAM."] },
+        ];
+        const nodes = [...orbit.querySelectorAll(".node")], R = 200, step = 360 / nodes.length;
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let rot = -90, target = -90, sel = 0;
+        function place() {
+          nodes.forEach((n, i) => {
+            const a = ((i * step + rot) * Math.PI) / 180;
+            n.style.transform = `translate(${(Math.cos(a) * R).toFixed(1)}px, ${(Math.sin(a) * R).toFixed(1)}px)`;
+          });
+        }
+        function show(i) {
+          sel = i;
+          nodes.forEach((n, k) => n.classList.toggle("is-on", k === i));
+          const want = -90 - i * step;
+          target = want + Math.round((rot - want) / 360) * 360;
+          const x = data[i];
+          detail.innerHTML = `<div class="flex justify-between items-start mb-2"><h3 class="text-2xl font-bold">${x.t}</h3><span class="text-xs text-gray-500">${x.d}</span></div><p class="text-blue-400 text-sm font-medium mb-4">${x.r}</p><ul class="text-gray-400 text-sm leading-relaxed space-y-3">${x.b.map((l) => `<li class="flex items-start"><span class="mr-2 text-blue-500 shrink-0">&bull;</span><span>${l}</span></li>`).join("")}</ul>`;
+          if (still) { rot = target; place(); }
+        }
+        nodes.forEach((n, i) => n.querySelector("button").addEventListener("click", () => show(i)));
+        function tick() {
+          if (Math.abs(target - rot) > 0.05) { rot += (target - rot) * 0.09; place(); }
+          requestAnimationFrame(tick);
+        }
+        show(0); rot = target; place();
+        if (!still) tick();
+      })();
+
+
       // NUEVAS FUNCIONES PARA EL MODAL
+      // Galería del SCADA
+      const scadaShots = [["scada-resumen.jpg", "Centro de control: potencia de toda la flota, energía del día, rendimiento medio, CO₂ evitado e ingresos."], ["scada-planta.jpg", "Ficha de una planta: flujo de energía en directo entre paneles, batería, red y consumo, y balance del día."], ["scada-mapa.jpg", "Mapa de plantas con el estado de cada instalación: normal, en fallo, desconectada o sin datos."], ["scada-energia.jpg", "Energía por horas: lo producido frente a lo consumido, separado por origen y destino."], ["scada-claro.jpg", "Modo claro del centro de control."]];
+      function scadaShow(i) {
+        document.getElementById("scada-main").src = scadaShots[i][0];
+        document.getElementById("scada-caption").textContent = scadaShots[i][1];
+        document.querySelectorAll(".scada-thumb").forEach((b, k) => {
+          b.classList.toggle("border-lime-400", k === i);
+          b.classList.toggle("border-transparent", k !== i);
+          b.classList.toggle("opacity-60", k !== i);
+        });
+      }
+
       function openModal(id) {
         const modal = document.getElementById(id);
         modal.classList.remove("hidden");
